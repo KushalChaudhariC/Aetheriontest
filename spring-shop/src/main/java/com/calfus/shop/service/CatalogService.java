@@ -3,7 +3,6 @@ package com.calfus.shop.service;
 import com.calfus.shop.entity.AuditLog;
 import com.calfus.shop.entity.Customer;
 import com.calfus.shop.entity.Product;
-import com.calfus.shop.entity.Review;
 import com.calfus.shop.repo.AuditLogRepository;
 import com.calfus.shop.repo.CustomerRepository;
 import com.calfus.shop.repo.ProductRepository;
@@ -40,7 +39,7 @@ public class CatalogService {
 
     public Map<String, Integer> negativeReviewsPerProduct() {
         Map<String, Integer> counts = new TreeMap<>();
-        for (Review review : reviews.findNegativeReviews()) {
+        for (ReviewRepository.FindNegativeReviewsView review : reviews.findNegativeReviews()) {
             counts.merge(review.getProductId().toString(), 3 - review.getRating(), Integer::sum);
         }
         return counts;
