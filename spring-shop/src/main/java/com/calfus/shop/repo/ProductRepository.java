@@ -8,6 +8,6 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface ProductRepository extends JpaRepository<Product, UUID> {
 
-    @Query("select p from Product p order by p.price desc, p.id")
+    @Query("select p from Product p order by p.price desc, p.id limit 20")
     List<Product> findAllByPrice();
 }
